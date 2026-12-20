@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / React (Frontend)
+node_modules/
+
+# Credenciales y llaves de Firebase
+*.pem
+serviceAccountKey*.json
