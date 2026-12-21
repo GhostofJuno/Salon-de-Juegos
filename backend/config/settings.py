@@ -10,7 +10,13 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+import firebase_admin
+from firebase_admin import credentials
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,10 +26,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ox+&@-+jad*yno&3@rgg^c&$%s9zy6-42jxra-1*b=&3xv2h&#'
+SECRET_KEY = os.getenv(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-ox+&@-+jad*yno&3@rgg^c&$%s9zy6-42jxra-1*b=&3xv2h&#',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = []
 
@@ -40,6 +49,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'games',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -133,3 +143,16 @@ MAILERS = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "users.authentication.FirebaseAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
+
+firebase_creds_path = os.getenv("FIREBASE_CREDENTIALS_PATH")
+if firebase_creds_path and not firebase_admin._apps:
+    firebase_admin.initialize_app(credentials.Certificate(firebase_creds_path))
