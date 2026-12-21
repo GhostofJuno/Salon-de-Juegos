@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './AuthContext.jsx'
 import './index.css'
-import App from './App.jsx'
-import './i18n.js'
+import "./i18n";
+import App from "./App";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

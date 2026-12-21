@@ -1,0 +1,35 @@
+{
+  "meta": { "name": "English" },
+  "common": {
+    "language": "Language",
+    "logout": "Log out",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "login": "Log in",
+    "register": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "nick": "Nickname",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?"
+  },
+  "salon": {
+    "welcome": "Welcome",
+    "level": "Level",
+    "points": "Points"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "email-already-in-use": "An account with that email already exists.",
+    "invalid-credential": "Incorrect email or password.",
+    "invalid-email": "The email is not valid.",
+    "weak-password": "The password must be at least 6 characters.",
+    "api": {
+      "nick_invalido": "The nickname must be between 3 and 20 characters.",
+      "perfil_existente": "This player already has a profile.",
+      "perfil_no_encontrado": "Your profile was not found.",
+      "idioma_invalido": "The selected language is not valid."
+    }
+  }
+}

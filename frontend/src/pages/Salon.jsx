@@ -4,7 +4,7 @@ import api from "../api";
 import { cerrarSesion } from "../authService";
 
 export default function Salon() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [perfil, setPerfil] = useState(null);
 
   useEffect(() => {
@@ -13,18 +13,15 @@ export default function Salon() {
 
   return (
     <main>
-      <h1>{t("welcome")}</h1>
+      <h1>{t("salon.welcome")}</h1>
       {perfil && (
         <div>
           <p>{perfil.nick} ({perfil.email})</p>
-          <p>{t("level")}: {perfil.level}</p>
-          <p>{t("points")}: {perfil.points}</p>
+          <p>{t("salon.level")}: {perfil.level}</p>
+          <p>{t("salon.points")}: {perfil.points}</p>
         </div>
       )}
-      <button onClick={() => i18n.changeLanguage(i18n.language === "es" ? "en" : "es")}>
-        {i18n.language === "es" ? "EN" : "ES"}
-      </button>
-      <button onClick={cerrarSesion}>{t("logout")}</button>
+      <button onClick={cerrarSesion}>{t("common.logout")}</button>
     </main>
   );
 }
