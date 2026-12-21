@@ -228,3 +228,4 @@ node_modules/
 # Credenciales y llaves de Firebase
 *.pem
 serviceAccountKey*.json
+Salon-de-Juegos/
