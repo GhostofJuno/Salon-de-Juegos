@@ -1,0 +1,35 @@
+{
+  "meta": { "name": "Español" },
+  "common": {
+    "language": "Idioma",
+    "logout": "Cerrar sesión",
+    "loading": "Cargando..."
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "nick": "Nick",
+    "noAccount": "¿No tienes cuenta?",
+    "hasAccount": "¿Ya tienes cuenta?"
+  },
+  "salon": {
+    "welcome": "Bienvenido",
+    "level": "Nivel",
+    "points": "Puntos"
+  },
+  "errors": {
+    "generic": "Ocurrió un error. Intenta de nuevo.",
+    "email-already-in-use": "Ya existe una cuenta con ese correo.",
+    "invalid-credential": "Correo o contraseña incorrectos.",
+    "invalid-email": "El correo no es válido.",
+    "weak-password": "La contraseña debe tener al menos 6 caracteres.",
+    "api": {
+      "nick_invalido": "El nick debe tener entre 3 y 20 caracteres.",
+      "perfil_existente": "Este jugador ya tiene un perfil.",
+      "perfil_no_encontrado": "No se encontró tu perfil.",
+      "idioma_invalido": "El idioma elegido no es válido."
+    }
+  }
+}
