@@ -1,0 +1,60 @@
+.memoria-tablero {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: #2a10e0;
+  border-radius: 14px;
+  width: min(100%, 560px);
+  box-sizing: border-box;
+}
+
+.memoria-carta {
+  aspect-ratio: 1 / 1;
+  border: 1px solid #8a7bd6;
+  border-radius: 10px;
+  background: #261f8a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.memoria-carta:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: #ff3fa8;
+}
+
+.memoria-carta:disabled {
+  cursor: default;
+}
+
+.memoria-carta .punto {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c19bff;
+}
+
+.memoria-carta.arriba {
+  background: linear-gradient(160deg, #6b4dff, #ff8fd0);
+  border-color: transparent;
+}
+
+.memoria-carta .figura {
+  font-size: clamp(1.6rem, 6vw, 2.8rem);
+  color: #fff;
+  line-height: 1;
+}
+
+/* Pares encontrados: se distingue de quién es cada uno */
+.memoria-carta.par.j1 {
+  background: linear-gradient(160deg, #eaeaf5, #cfd3ff);
+}
+.memoria-carta.par.j2 {
+  background: linear-gradient(160deg, #ffd9ec, #ff8fd0);
+}
+.memoria-carta.par .figura {
+  color: #3a1fc4;
+}

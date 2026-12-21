@@ -3,6 +3,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Login from "./pages/Login";
 import Registro from "./pages/Registro";
 import Salon from "./pages/Salon";
+import Memoria from "./pages/Memoria";
 
 export default function App() {
   return (
@@ -14,6 +15,14 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Salon />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/memoria"
+        element={
+          <ProtectedRoute>
+            <Memoria />
           </ProtectedRoute>
         }
       />
