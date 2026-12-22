@@ -20,22 +20,22 @@
     "points": "Puntos"
   },
   "memoria": {
-  "titulo": "Memory",
-  "ayuda": "Flip a card to find its pair.",
-  "marcador": "Session score",
-  "turno": "Turn: {{nombre}}",
-  "tu": "You",
-  "oponente": "Opponent",
-  "jugador": "Player {{n}}",
-  "gana": "{{nombre}} wins!",
-  "empate": "It's a tie!",
-  "otra": "Play another game",
-  "volver": "Back to the lounge",
-  "cargando": "Setting up the board...",
-  "errorCrear": "Could not create the game. Please try again.",
-  "errorJugada": "Could not validate the move. Please try again.",
-  "jugar": "Play Memory"
-},
+    "titulo": "Memoria",
+    "ayuda": "Voltea una carta para buscar el par.",
+    "marcador": "Marcador de la sesión",
+    "turno": "Turno: {{nombre}}",
+    "tu": "Tú",
+    "oponente": "Oponente",
+    "jugador": "Jugador {{n}}",
+    "gana": "¡Ganó {{nombre}}!",
+    "empate": "¡Empate!",
+    "otra": "Jugar otra partida",
+    "volver": "Volver al salón",
+    "cargando": "Preparando el tablero...",
+    "errorCrear": "No se pudo crear la partida. Intenta de nuevo.",
+    "errorJugada": "No se pudo validar la jugada. Intenta de nuevo.",
+    "jugar": "Jugar Memoria"
+  },
 
   "errors": {
     "generic": "Ocurrió un error. Intenta de nuevo.",
