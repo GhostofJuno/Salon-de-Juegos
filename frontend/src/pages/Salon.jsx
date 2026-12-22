@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import api from "../api";
 import { cerrarSesion } from "../authService";
 
@@ -21,6 +22,7 @@ export default function Salon() {
           <p>{t("salon.points")}: {perfil.points}</p>
         </div>
       )}
+      <p><Link to="/memoria">{t("memoria.jugar")}</Link></p>
       <button onClick={cerrarSesion}>{t("common.logout")}</button>
     </main>
   );
