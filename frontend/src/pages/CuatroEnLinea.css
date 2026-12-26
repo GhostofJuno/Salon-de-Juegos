@@ -1,0 +1,108 @@
+.c4-pagina {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #fff;
+  text-align: left;
+}
+
+.c4-barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ff3fa8;
+  border-radius: 40px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.c4-barra h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+}
+
+.c4-volver {
+  width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+.c4-contenido {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.c4-contenido > section {
+  flex: 1 1 340px;
+}
+
+.c4-ayuda {
+  color: #b5b5c8;
+  margin: 0 0 8px;
+}
+
+.c4-panel {
+  flex: 1 1 280px;
+  background: #171722;
+  border: 1px solid #2c2c40;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.c4-panel h2 {
+  color: #ff3fa8;
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.c4-fichas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.c4-ficha {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.c4-ficha.j1 { background: #fff; }
+.c4-ficha.j2 { background: #ff3fa8; margin-left: 12px; }
+
+.c4-turno {
+  font-weight: 700;
+}
+
+.c4-resultado p {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.c4-resultado button {
+  margin-top: 4px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.c4-error {
+  background: #4a1030;
+  border: 1px solid #ff3fa8;
+  border-radius: 10px;
+  padding: 10px 14px;
+}

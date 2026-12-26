@@ -37,6 +37,25 @@
   "jugar": "Play Memory"
 },
 
+  "cuatro": {
+    "titulo": "Connect 4",
+    "ayuda": "Get four in a row!",
+    "partida": "Game",
+    "turno": "Turn: {{nombre}}",
+    "tu": "You",
+    "oponente": "Opponent",
+    "jugador": "Player {{n}}",
+    "columna": "Drop a disc in column {{n}}",
+    "gana": "{{nombre}} wins!",
+    "empate": "It's a tie!",
+    "otra": "Play another game",
+    "volver": "Back to the lounge",
+    "cargando": "Setting up the board...",
+    "errorCrear": "Could not create the game. Please try again.",
+    "errorJugada": "Could not make that move. Try another column.",
+    "jugar": "Play Connect 4"
+  },
+
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "email-already-in-use": "An account with that email already exists.",
