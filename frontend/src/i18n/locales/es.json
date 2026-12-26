@@ -37,6 +37,25 @@
     "jugar": "Jugar Memoria"
   },
 
+    "cuatro": {
+    "titulo": "4 en Línea",
+    "ayuda": "¡Cuatro fichas en línea!",
+    "partida": "Partida",
+    "turno": "Turno: {{nombre}}",
+    "tu": "Tú",
+    "oponente": "Oponente",
+    "jugador": "Jugador {{n}}",
+    "columna": "Soltar ficha en la columna {{n}}",
+    "gana": "¡Ganó {{nombre}}!",
+    "empate": "¡Empate!",
+    "otra": "Jugar otra partida",
+    "volver": "Volver al salón",
+    "cargando": "Preparando el tablero...",
+    "errorCrear": "No se pudo crear la partida. Intenta de nuevo.",
+    "errorJugada": "No se pudo hacer la jugada. Intenta con otra columna.",
+    "jugar": "Jugar 4 en Línea"
+  },
+
   "errors": {
     "generic": "Ocurrió un error. Intenta de nuevo.",
     "email-already-in-use": "Ya existe una cuenta con ese correo.",

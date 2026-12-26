@@ -23,6 +23,7 @@ export default function Salon() {
         </div>
       )}
       <p><Link to="/memoria">{t("memoria.jugar")}</Link></p>
+      <p><Link to="/cuatro-en-linea">{t("cuatro.jugar")}</Link></p>
       <button onClick={cerrarSesion}>{t("common.logout")}</button>
     </main>
   );

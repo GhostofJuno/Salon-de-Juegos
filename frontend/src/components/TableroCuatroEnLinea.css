@@ -1,0 +1,52 @@
+.c4-tablero {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas), 1fr);
+  gap: 8px;
+  padding: 14px;
+  background: #1b10d1;
+  border-radius: 14px;
+  width: min(100%, 560px);
+  box-sizing: border-box;
+}
+
+.c4-encabezado {
+  border: 0;
+  border-radius: 20px;
+  padding: 4px 0;
+  background: #3a2ee0;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.c4-encabezado.activa:not(:disabled) {
+  background: #ff3fa8;
+  color: #000;
+}
+
+.c4-encabezado:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.c4-casilla {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #0b0838;
+  cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Jugador 1 = fichas blancas, jugador 2 = fichas rosas (como en el prototipo) */
+.c4-casilla.j1 {
+  background: #fff;
+}
+
+.c4-casilla.j2 {
+  background: #ff3fa8;
+}
+
+/* Las 4 fichas que ganaron */
+.c4-casilla.ganadora {
+  box-shadow: 0 0 0 3px #ffe14d, 0 0 14px 4px #ffe14d;
+}
