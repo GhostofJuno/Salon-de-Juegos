@@ -1,5 +1,7 @@
 {
-  "meta": { "name": "Español" },
+  "meta": {
+    "name": "Español"
+  },
   "common": {
     "language": "Idioma",
     "logout": "Cerrar sesión",
@@ -36,8 +38,7 @@
     "errorJugada": "No se pudo validar la jugada. Intenta de nuevo.",
     "jugar": "Jugar Memoria"
   },
-
-    "cuatro": {
+  "cuatro": {
     "titulo": "4 en Línea",
     "ayuda": "¡Cuatro fichas en línea!",
     "partida": "Partida",
@@ -55,7 +56,6 @@
     "errorJugada": "No se pudo hacer la jugada. Intenta con otra columna.",
     "jugar": "Jugar 4 en Línea"
   },
-
   "errors": {
     "generic": "Ocurrió un error. Intenta de nuevo.",
     "email-already-in-use": "Ya existe una cuenta con ese correo.",
@@ -66,7 +66,74 @@
       "nick_invalido": "El nick debe tener entre 3 y 20 caracteres.",
       "perfil_existente": "Este jugador ya tiene un perfil.",
       "perfil_no_encontrado": "No se encontró tu perfil.",
-      "idioma_invalido": "El idioma elegido no es válido."
+      "idioma_invalido": "El idioma elegido no es válido.",
+      "juego_invalido": "Ese juego no existe.",
+      "parametros_invalidos": "La configuración no es válida.",
+      "partidas_invalidas": "El número de partidas no es válido.",
+      "no_puedes_invitarte": "No puedes invitarte a ti mismo.",
+      "jugador_no_encontrado": "No existe un jugador con ese nick.",
+      "nick_repetido": "Hay varios jugadores con ese nick.",
+      "sesion_no_encontrada": "No se encontró la sesión.",
+      "no_es_tu_sesion": "No participas en esta sesión.",
+      "solo_el_invitado": "Solo la persona invitada puede responder.",
+      "invitacion_ya_respondida": "La invitación ya fue respondida.",
+      "sesion_no_disponible": "La sesión no está disponible.",
+      "partida_desactualizada": "La partida cambió. Intenta de nuevo.",
+      "no_es_tu_turno": "No es tu turno.",
+      "jugada_invalida": "Esa jugada no es válida."
+    }
+  },
+  "sesion": {
+    "volver": "Volver al salón",
+    "configurar": "Configurar sesión",
+    "oponente": "Oponente",
+    "nickOponente": "Nick de tu oponente",
+    "partidas": "Partidas de la sesión",
+    "unaPartida": "1 partida",
+    "tresPartidas": "3 partidas",
+    "enviar": "Enviar invitación",
+    "sala": "Sala de espera",
+    "enviada": "Invitación enviada",
+    "esperando": "Esperando la respuesta de {{nick}}.",
+    "teInvitaron": "{{nick}} te invitó a jugar",
+    "aceptar": "Aceptar",
+    "rechazar": "Rechazar",
+    "aceptada": "Invitación aceptada",
+    "yaPueden": "Ya pueden jugar.",
+    "empezar": "Empezar partida",
+    "rechazada": "Invitación rechazada",
+    "noDisponible": "El oponente no está disponible.",
+    "elegirOtro": "Elegir otro oponente",
+    "resultado": "Resultado",
+    "marcador": "Marcador de la sesión",
+    "partidaDe": "Partida {{actual}} de {{total}}",
+    "tu": "Tú",
+    "tuColor": "Tus fichas",
+    "tuTurno": "Es tu turno",
+    "turnoDe": "Turno de {{nick}}",
+    "victoria": "¡Victoria!",
+    "derrota": "Derrota",
+    "empate": "Empate",
+    "siguiente": "Siguiente partida",
+    "fin": "La sesión terminó.",
+    "misSesiones": "Invitaciones y sesiones",
+    "entrar": "Entrar",
+    "responder": "Responder",
+    "verEspera": "Ver sala de espera",
+    "param": {
+      "pares": "Número de pares",
+      "estilo": "Estilo de cartas",
+      "fichas": "Estilo de fichas",
+      "tablero": "Tipo de tablero",
+      "tamano": "Tamaño del tablero",
+      "n": "Fichas en línea para ganar"
+    },
+    "valor": {
+      "geometria": "Geometría",
+      "contraste": "Alto contraste",
+      "rosa_blanco": "Rosa / Blanco",
+      "rosa_azul": "Rosa / Azul",
+      "clasico": "Clásico"
     }
   }
 }

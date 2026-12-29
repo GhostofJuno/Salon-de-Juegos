@@ -6,6 +6,8 @@ import Registro from "./pages/Registro";
 import Salon from "./pages/Salon";
 import Memoria from "./pages/Memoria";
 import CuatroEnLinea from "./pages/CuatroEnLinea";
+import ConfigurarSesion from "./pages/ConfigurarSesion";
+import Sesion from "./pages/Sesion";
 
 export default function App() {
   return (
@@ -38,6 +40,22 @@ export default function App() {
           element={
             <ProtectedRoute>
               <CuatroEnLinea />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/configurar/:juego"
+          element={
+            <ProtectedRoute>
+              <ConfigurarSesion />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/sesion/:id"
+          element={
+            <ProtectedRoute>
+              <Sesion />
             </ProtectedRoute>
           }
         />

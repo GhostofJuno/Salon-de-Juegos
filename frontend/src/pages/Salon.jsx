@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import api from "../api";
 import { cerrarSesion } from "../authService";
+import InvitacionesSalon from "../components/InvitacionesSalon";
 
 export default function Salon() {
   const { t } = useTranslation();
@@ -22,8 +23,9 @@ export default function Salon() {
           <p>{t("salon.points")}: {perfil.points}</p>
         </div>
       )}
-      <p><Link to="/memoria">{t("memoria.jugar")}</Link></p>
-      <p><Link to="/cuatro-en-linea">{t("cuatro.jugar")}</Link></p>
+      <p><Link to="/configurar/memoria">{t("memoria.jugar")}</Link></p>
+      <p><Link to="/configurar/cuatro">{t("cuatro.jugar")}</Link></p>
+      <InvitacionesSalon />
       <button onClick={cerrarSesion}>{t("common.logout")}</button>
     </main>
   );

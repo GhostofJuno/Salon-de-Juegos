@@ -1,5 +1,7 @@
 {
-  "meta": { "name": "English" },
+  "meta": {
+    "name": "English"
+  },
   "common": {
     "language": "Language",
     "logout": "Log out",
@@ -20,23 +22,22 @@
     "points": "Points"
   },
   "memoria": {
-  "titulo": "Memory",
-  "ayuda": "Flip a card to find its pair.",
-  "marcador": "Session score",
-  "turno": "Turn: {{nombre}}",
-  "tu": "You",
-  "oponente": "Opponent",
-  "jugador": "Player {{n}}",
-  "gana": "{{nombre}} wins!",
-  "empate": "It's a tie!",
-  "otra": "Play another game",
-  "volver": "Back to the lounge",
-  "cargando": "Setting up the board...",
-  "errorCrear": "Could not create the game. Please try again.",
-  "errorJugada": "Could not validate the move. Please try again.",
-  "jugar": "Play Memory"
-},
-
+    "titulo": "Memory",
+    "ayuda": "Flip a card to find its pair.",
+    "marcador": "Session score",
+    "turno": "Turn: {{nombre}}",
+    "tu": "You",
+    "oponente": "Opponent",
+    "jugador": "Player {{n}}",
+    "gana": "{{nombre}} wins!",
+    "empate": "It's a tie!",
+    "otra": "Play another game",
+    "volver": "Back to the lounge",
+    "cargando": "Setting up the board...",
+    "errorCrear": "Could not create the game. Please try again.",
+    "errorJugada": "Could not validate the move. Please try again.",
+    "jugar": "Play Memory"
+  },
   "cuatro": {
     "titulo": "Connect 4",
     "ayuda": "Get four in a row!",
@@ -55,7 +56,6 @@
     "errorJugada": "Could not make that move. Try another column.",
     "jugar": "Play Connect 4"
   },
-
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "email-already-in-use": "An account with that email already exists.",
@@ -66,7 +66,74 @@
       "nick_invalido": "The nickname must be between 3 and 20 characters.",
       "perfil_existente": "This player already has a profile.",
       "perfil_no_encontrado": "Your profile was not found.",
-      "idioma_invalido": "The selected language is not valid."
+      "idioma_invalido": "The selected language is not valid.",
+      "juego_invalido": "That game does not exist.",
+      "parametros_invalidos": "The setup is not valid.",
+      "partidas_invalidas": "The number of rounds is not valid.",
+      "no_puedes_invitarte": "You can't invite yourself.",
+      "jugador_no_encontrado": "No player has that nickname.",
+      "nick_repetido": "Several players have that nickname.",
+      "sesion_no_encontrada": "Session not found.",
+      "no_es_tu_sesion": "You are not part of this session.",
+      "solo_el_invitado": "Only the invited player can respond.",
+      "invitacion_ya_respondida": "The invite was already answered.",
+      "sesion_no_disponible": "The session is not available.",
+      "partida_desactualizada": "The round changed. Try again.",
+      "no_es_tu_turno": "It's not your turn.",
+      "jugada_invalida": "That move is not valid."
+    }
+  },
+  "sesion": {
+    "volver": "Back to the lounge",
+    "configurar": "Set up session",
+    "oponente": "Opponent",
+    "nickOponente": "Your opponent's nickname",
+    "partidas": "Rounds per session",
+    "unaPartida": "1 round",
+    "tresPartidas": "3 rounds",
+    "enviar": "Send invite",
+    "sala": "Waiting room",
+    "enviada": "Invite sent",
+    "esperando": "Waiting for {{nick}} to respond.",
+    "teInvitaron": "{{nick}} invited you to play",
+    "aceptar": "Accept",
+    "rechazar": "Decline",
+    "aceptada": "Invite accepted",
+    "yaPueden": "You can start playing now.",
+    "empezar": "Start round",
+    "rechazada": "Invite declined",
+    "noDisponible": "Your opponent isn't available.",
+    "elegirOtro": "Choose another opponent",
+    "resultado": "Result",
+    "marcador": "Session score",
+    "partidaDe": "Round {{actual}} of {{total}}",
+    "tu": "You",
+    "tuColor": "Your pieces",
+    "tuTurno": "Your turn",
+    "turnoDe": "{{nick}}'s turn",
+    "victoria": "Victory!",
+    "derrota": "Defeat",
+    "empate": "Tie",
+    "siguiente": "Next round",
+    "fin": "The session is over.",
+    "misSesiones": "Invites and sessions",
+    "entrar": "Enter",
+    "responder": "Respond",
+    "verEspera": "Open waiting room",
+    "param": {
+      "pares": "Number of pairs",
+      "estilo": "Card style",
+      "fichas": "Piece style",
+      "tablero": "Board type",
+      "tamano": "Board size",
+      "n": "Pieces in a row to win"
+    },
+    "valor": {
+      "geometria": "Geometric",
+      "contraste": "High contrast",
+      "rosa_blanco": "Pink / White",
+      "rosa_azul": "Pink / Blue",
+      "clasico": "Classic"
     }
   }
 }
