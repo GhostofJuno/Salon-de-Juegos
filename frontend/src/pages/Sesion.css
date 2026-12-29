@@ -1,0 +1,38 @@
+.ses-pagina { max-width: 1100px; margin: 0 auto; padding: 20px; width: 100%; box-sizing: border-box;
+  color: #fff; background: #000; text-align: left; flex: 1; }
+.ses-barra { display: flex; align-items: center; gap: 16px; background: #ff3fa8; border-radius: 30px;
+  padding: 10px 14px; margin-bottom: 20px; }
+.ses-barra h1 { margin: 0; color: #fff; font-size: clamp(1.3rem, 4vw, 2.4rem); text-transform: uppercase; }
+.ses-volver { width: 44px; height: 36px; border: 0; border-radius: 16px; background: #fff; color: #000; cursor: pointer; }
+.ses-columnas { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-bottom: 20px; }
+.ses-columnas > * { flex: 1 1 300px; min-width: 0; }
+.ses-panel { background: #171522; border: 1px solid #3a3452; border-radius: 14px; padding: 20px; }
+.ses-panel h2 { color: #ff3fa8; text-transform: uppercase; }
+.ses-panel h3 { color: #fff; font-size: 1.8rem; margin: 12px 0; text-transform: uppercase; }
+.ses-grupo { display: block; border: 0; padding: 0; margin: 14px 0 8px; }
+.ses-grupo legend, .ses-grupo > span { display: block; font-weight: 700; margin-bottom: 8px; }
+.ses-opciones { display: flex; flex-wrap: wrap; gap: 14px; }
+.ses-opcion, .ses-input { flex: 1 1 120px; background: #000; color: #fff; border: 1px solid #6d648c;
+  border-radius: 12px; padding: 14px 10px; font: inherit; }
+.ses-input { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+.ses-opcion { cursor: pointer; font-weight: 700; }
+.ses-opcion[aria-pressed="true"] { border-color: #ff3fa8; }
+.ses-opcion[aria-pressed="true"]::before { content: "●"; display: block; color: #ff3fa8; font-size: 0.6rem; }
+.ses-principal, .ses-secundario { display: block; width: 100%; border-radius: 30px; padding: 13px;
+  margin-top: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.ses-principal { background: #ff3fa8; color: #000; border: 0; text-transform: uppercase; }
+.ses-secundario { background: #000; color: #fff; border: 1px solid #fff; }
+.ses-principal:disabled, .ses-secundario:disabled { opacity: 0.5; cursor: default; }
+.ses-aviso { max-width: 480px; }
+.ses-marcador { font-size: 1.4rem; font-weight: 700; margin: 8px 0; }
+.ses-error { background: #4a1030; border: 1px solid #ff3fa8; border-radius: 10px; padding: 10px 14px; }
+
+/* KJOM-31: estilos elegidos en la configuración */
+.fichas-rosa_azul .c4-casilla.j1, .fichas-rosa_azul .c4-ficha.j1 { background: #5fd4ff; }
+.tablero-contraste .c4-tablero { background: #000; border: 3px solid #fff; }
+.tablero-contraste .c4-casilla:not(.j1):not(.j2) { background: #000; border: 2px solid #fff; }
+.estilo-contraste .memoria-tablero { background: #000; border: 3px solid #fff; }
+.estilo-contraste .memoria-carta { background: #000; border: 2px solid #fff; }
+.estilo-contraste .memoria-carta.arriba { background: #fff; }
+.estilo-contraste .memoria-carta.arriba .figura { color: #000; }
+.estilo-contraste .memoria-carta.par.j2 { background: #ff3fa8; }
