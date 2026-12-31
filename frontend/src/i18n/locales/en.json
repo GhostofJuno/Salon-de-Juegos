@@ -80,7 +80,10 @@
       "sesion_no_disponible": "The session is not available.",
       "partida_desactualizada": "The round changed. Try again.",
       "no_es_tu_turno": "It's not your turn.",
-      "jugada_invalida": "That move is not valid."
+      "jugada_invalida": "That move is not valid.",
+      "no_se_puede_suspender": "Only a session in progress can be suspended.",
+      "no_esta_suspendida": "The session is not suspended.",
+      "no_se_puede_cancelar": "This session is already over and can't be cancelled."
     }
   },
   "sesion": {
@@ -116,7 +119,7 @@
     "empate": "Tie",
     "siguiente": "Next round",
     "fin": "The session is over.",
-    "misSesiones": "Invites and sessions",
+    "misSesiones": "My sessions",
     "entrar": "Enter",
     "responder": "Respond",
     "verEspera": "Open waiting room",
@@ -134,6 +137,28 @@
       "rosa_blanco": "Pink / White",
       "rosa_azul": "Pink / Blue",
       "clasico": "Classic"
-    }
+    },
+    "suspender": "Suspend session",
+    "cancelar": "Cancel session",
+    "suspenderTitulo": "Suspend session?",
+    "suspenderTexto": "The game will be paused.",
+    "siSuspender": "Yes, suspend",
+    "seguir": "Keep playing",
+    "suspendidaTitulo": "Session suspended",
+    "suspendidaTexto": "Confirm to go back to the game.",
+    "confirmarReanudar": "Confirm resume",
+    "irInicio": "Go home",
+    "cancelarTitulo": "Cancel session?",
+    "cancelarTexto": "This session's progress will be lost.",
+    "siCancelar": "Yes, cancel",
+    "volverTablero": "Back to the board",
+    "reanudarTitulo": "Resume session",
+    "reanudarTexto": "Your {{juego}} session with {{nick}} is suspended. Do you want to continue?",
+    "siReanudar": "Yes, resume",
+    "volverInicio": "Back to home",
+    "canceladaTitulo": "Session cancelled",
+    "canceladaTexto": "The session was cancelled and can't be continued.",
+    "reanudar": "Resume",
+    "suspendidaEtiqueta": "suspended"
   }
 }

@@ -80,7 +80,10 @@
       "sesion_no_disponible": "La sesión no está disponible.",
       "partida_desactualizada": "La partida cambió. Intenta de nuevo.",
       "no_es_tu_turno": "No es tu turno.",
-      "jugada_invalida": "Esa jugada no es válida."
+      "jugada_invalida": "Esa jugada no es válida.",
+      "no_se_puede_suspender": "Solo se puede suspender una sesión que está en juego.",
+      "no_esta_suspendida": "La sesión no está suspendida.",
+      "no_se_puede_cancelar": "Esta sesión ya terminó y no se puede cancelar."
     }
   },
   "sesion": {
@@ -116,7 +119,7 @@
     "empate": "Empate",
     "siguiente": "Siguiente partida",
     "fin": "La sesión terminó.",
-    "misSesiones": "Invitaciones y sesiones",
+    "misSesiones": "Mis sesiones",
     "entrar": "Entrar",
     "responder": "Responder",
     "verEspera": "Ver sala de espera",
@@ -134,6 +137,28 @@
       "rosa_blanco": "Rosa / Blanco",
       "rosa_azul": "Rosa / Azul",
       "clasico": "Clásico"
-    }
+    },
+    "suspender": "Suspender sesión",
+    "cancelar": "Cancelar sesión",
+    "suspenderTitulo": "¿Suspender sesión?",
+    "suspenderTexto": "La partida quedará en pausa.",
+    "siSuspender": "Sí, suspender",
+    "seguir": "Seguir jugando",
+    "suspendidaTitulo": "Sesión suspendida",
+    "suspendidaTexto": "Confirma para volver a la partida.",
+    "confirmarReanudar": "Confirmar reanudación",
+    "irInicio": "Ir a inicio",
+    "cancelarTitulo": "¿Cancelar sesión?",
+    "cancelarTexto": "Se perderá el progreso de esta sesión.",
+    "siCancelar": "Sí, cancelar",
+    "volverTablero": "Volver al tablero",
+    "reanudarTitulo": "Reanudar sesión",
+    "reanudarTexto": "Tu sesión de {{juego}} con {{nick}} está suspendida. ¿Quieres continuar?",
+    "siReanudar": "Sí, reanudar",
+    "volverInicio": "Volver a inicio",
+    "canceladaTitulo": "Sesión cancelada",
+    "canceladaTexto": "La sesión se canceló y ya no se puede continuar.",
+    "reanudar": "Reanudar",
+    "suspendidaEtiqueta": "suspendida"
   }
 }

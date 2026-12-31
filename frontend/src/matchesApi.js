@@ -10,3 +10,6 @@ export const responderInvitacion = (id, aceptar) =>
   datos(api.post(`/matches/${id}/respuesta`, { aceptar }));
 export const empezarPartida = (id) => datos(api.post(`/matches/${id}/empezar`));
 export const enviarJugadaSesion = (id, jugada) => datos(api.post(`/matches/${id}/jugada`, jugada));
+export const suspenderSesion = (id) => datos(api.post(`/matches/${id}/suspender`));
+export const reanudarSesion = (id) => datos(api.post(`/matches/${id}/reanudar`));
+export const cancelarSesion = (id) => datos(api.post(`/matches/${id}/cancelar`));

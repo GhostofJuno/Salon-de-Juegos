@@ -4,11 +4,15 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../AuthContext";
 import TableroMemoria from "../components/TableroMemoria";
 import TableroCuatroEnLinea from "../components/TableroCuatroEnLinea";
+import ModalConfirmacion from "../components/ModalConfirmacion";
 import {
+  cancelarSesion,
   empezarPartida,
   enviarJugadaSesion,
   obtenerSesion,
+  reanudarSesion,
   responderInvitacion,
+  suspenderSesion,
 } from "../matchesApi";
 import { mensajeError } from "../errors";
 import "./Sesion.css";
@@ -28,6 +32,7 @@ export default function Sesion() {
   const [ocupado, setOcupado] = useState(false);
   const [primera, setPrimera] = useState(null); // primera carta elegida
   const [fallo, setFallo] = useState([]); // par que no coincidió, visible un momento
+  const [modal, setModal] = useState(null); // "suspender" | "cancelar" | "suspendida"
 
   // Solo se acepta una versión igual o más nueva, por si llega tarde una consulta vieja
   const guardar = useCallback((nueva) => {
@@ -36,7 +41,7 @@ export default function Sesion() {
     );
   }, []);
 
-  const final = sesion?.status === "rechazada" || sesion?.status === "terminada";
+  const final = ["rechazada", "terminada", "cancelada"].includes(sesion?.status);
 
   useEffect(() => {
     if (final) return undefined;
@@ -72,14 +77,21 @@ export default function Sesion() {
     return () => clearTimeout(espera);
   }, [marca]); // solo cuando hay una jugada nueva
 
+  // Si el otro jugador reanuda o cancela, la ventana de "Sesión suspendida" ya no aplica
+  useEffect(() => {
+    if (modal === "suspendida" && sesion?.status !== "suspendida") setModal(null);
+  }, [modal, sesion?.status]);
+
   async function ejecutar(accion) {
     setOcupado(true);
     setError(null);
     try {
       guardar(await accion());
+      return true;
     } catch (e) {
       setError(e);
       setPrimera(null);
+      return false;
     } finally {
       setOcupado(false);
     }
@@ -106,9 +118,27 @@ export default function Sesion() {
     else jugar({ carta1: primera, carta2: i });
   }
 
-  const titulo = !enJuego
+  // KJOM-35, 36 y 37: suspender, reanudar y cancelar
+  async function suspender() {
+    setModal(null);
+    if (await ejecutar(() => suspenderSesion(id))) setModal("suspendida");
+  }
+
+  function reanudar() {
+    setModal(null);
+    ejecutar(() => reanudarSesion(id));
+  }
+
+  async function cancelar() {
+    setModal(null);
+    if (await ejecutar(() => cancelarSesion(id))) navigate("/");
+  }
+
+  let titulo = !enJuego
     ? t("sesion.sala")
     : estado.terminada ? t("sesion.resultado") : t(`${sesion.juego}.titulo`);
+  if (status === "suspendida") titulo = t("sesion.reanudarTitulo");
+  if (status === "cancelada") titulo = t("sesion.canceladaTitulo");
 
   let resultado = null;
   if (enJuego && estado.terminada) {
@@ -203,6 +233,7 @@ export default function Sesion() {
             )}
           </section>
 
+          <div className="ses-lateral">
           <aside className="ses-panel">
             <h2>{t("sesion.marcador")}</h2>
             <p>{t("sesion.partidaDe", { actual: sesion.partidaActual, total: sesion.totalPartidas })}</p>
@@ -233,7 +264,81 @@ export default function Sesion() {
               </div>
             )}
           </aside>
+
+          {status === "jugando" && (
+            <div className="ses-panel">
+              <button type="button" className="ses-secundario" disabled={ocupado}
+                onClick={() => setModal("suspender")}>
+                {t("sesion.suspender")}
+              </button>
+              <button type="button" className="ses-secundario" disabled={ocupado}
+                onClick={() => setModal("cancelar")}>
+                {t("sesion.cancelar")}
+              </button>
+            </div>
+          )}
+          </div>
         </div>
+      )}
+
+      {/* KJOM-36: reanudar una sesión suspendida (también desde "Mis sesiones") */}
+      {status === "suspendida" && modal !== "suspendida" && (
+        <section className="ses-panel ses-aviso">
+          <h2>{t(`${sesion.juego}.titulo`)}</h2>
+          <p>{t("sesion.reanudarTexto", { juego: t(`${sesion.juego}.titulo`), nick: rival.nick })}</p>
+          <button type="button" className="ses-principal" disabled={ocupado} onClick={reanudar}>
+            {t("sesion.siReanudar")}
+          </button>
+          <button type="button" className="ses-secundario" onClick={() => navigate("/")}>
+            {t("sesion.volverInicio")}
+          </button>
+        </section>
+      )}
+
+      {status === "cancelada" && (
+        <section className="ses-panel ses-aviso" role="status">
+          <h2>{t("sesion.canceladaTitulo")}</h2>
+          <p>{t("sesion.canceladaTexto")}</p>
+          <button type="button" className="ses-principal" onClick={() => navigate("/")}>
+            {t("sesion.volverInicio")}
+          </button>
+        </section>
+      )}
+
+      {/* KJOM-35 y KJOM-37: ventanas de confirmación del prototipo */}
+      {modal === "suspender" && status === "jugando" && (
+        <ModalConfirmacion
+          titulo={t("sesion.suspenderTitulo")}
+          texto={t("sesion.suspenderTexto")}
+          acciones={[
+            { etiqueta: t("sesion.siSuspender"), onClick: suspender, principal: true, deshabilitado: ocupado },
+            { etiqueta: t("sesion.seguir"), onClick: () => setModal(null) },
+          ]}
+        />
+      )}
+      {modal === "suspendida" && status === "suspendida" && (
+        <ModalConfirmacion
+          titulo={t("sesion.suspendidaTitulo")}
+          texto={t("sesion.suspendidaTexto")}
+          acciones={[
+            { etiqueta: t("sesion.confirmarReanudar"), onClick: reanudar, principal: true, deshabilitado: ocupado },
+            { etiqueta: t("sesion.irInicio"), onClick: () => navigate("/") },
+            { etiqueta: t("sesion.cancelar"), onClick: () => setModal("cancelar") },
+          ]}
+        />
+      )}
+      {modal === "cancelar" && (
+        <ModalConfirmacion
+          titulo={t("sesion.cancelarTitulo")}
+          texto={t("sesion.cancelarTexto")}
+          acciones={[
+            { etiqueta: t("sesion.siCancelar"), onClick: cancelar, principal: true, deshabilitado: ocupado },
+            {
+              etiqueta: t("sesion.volverTablero"),
+              onClick: () => setModal(status === "suspendida" ? "suspendida" : null),
+            },
+          ]}
+        />
       )}
     </main>
   );
