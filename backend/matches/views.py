@@ -61,3 +61,21 @@ def empezar(request, sid):
 def jugada(request, sid):
     uid, datos = request.user.uid, _datos(request)
     return _responder(lambda: store.actualizar(sid, lambda s: service.jugar(s, uid, datos)))
+
+
+@api_view(["POST"])
+def suspender(request, sid):
+    uid = request.user.uid
+    return _responder(lambda: store.actualizar(sid, lambda s: service.suspender(s, uid)))
+
+
+@api_view(["POST"])
+def reanudar(request, sid):
+    uid = request.user.uid
+    return _responder(lambda: store.actualizar(sid, lambda s: service.reanudar(s, uid)))
+
+
+@api_view(["POST"])
+def cancelar(request, sid):
+    uid = request.user.uid
+    return _responder(lambda: store.actualizar(sid, lambda s: service.cancelar(s, uid)))

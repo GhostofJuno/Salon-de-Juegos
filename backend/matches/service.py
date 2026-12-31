@@ -2,6 +2,8 @@
 from .catalogo import JUEGOS
 
 PARTIDAS_PERMITIDAS = (1, 3)
+# Sesiones que todavía se pueden cancelar
+CANCELABLES = ("pendiente", "aceptada", "jugando", "suspendida")
 
 
 class MatchError(Exception):
@@ -128,3 +130,34 @@ def jugar(sesion, uid, datos):
         sesion, estado=estado, ultima=ultima, duenos=duenos, marcador=marcador,
         status=status, jugadas=sesion["jugadas"] + 1,
     )
+
+
+def suspender(sesion, uid):
+    """Pone en pausa una sesión que está jugando. El estado de la partida no se toca:
+    queda guardado tal cual para retomarlo después (KJOM-34 y KJOM-35)."""
+    numero_de(sesion, uid)
+    if sesion["status"] == "suspendida":
+        return sesion  # el otro jugador ya la había suspendido
+    if sesion["status"] != "jugando":
+        raise MatchError("no_se_puede_suspender", 409)
+    return _cambiar(sesion, status="suspendida")
+
+
+def reanudar(sesion, uid):
+    """Vuelve a la partida justo donde quedó (KJOM-36)."""
+    numero_de(sesion, uid)
+    if sesion["status"] == "jugando":
+        return sesion  # el otro jugador ya la había reanudado
+    if sesion["status"] != "suspendida":
+        raise MatchError("no_esta_suspendida", 409)
+    return _cambiar(sesion, status="jugando")
+
+
+def cancelar(sesion, uid):
+    """Cierra la sesión para siempre (KJOM-37). La confirmación se pide en la pantalla."""
+    numero_de(sesion, uid)
+    if sesion["status"] == "cancelada":
+        return sesion
+    if sesion["status"] not in CANCELABLES:
+        raise MatchError("no_se_puede_cancelar", 409)
+    return _cambiar(sesion, status="cancelada")

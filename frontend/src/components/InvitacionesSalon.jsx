@@ -19,7 +19,7 @@ export default function InvitacionesSalon() {
     return () => clearInterval(reloj);
   }, []);
 
-  const abiertas = sesiones.filter((s) => ["pendiente", "aceptada", "jugando"].includes(s.status));
+  const abiertas = sesiones.filter((s) => ["pendiente", "aceptada", "jugando", "suspendida"].includes(s.status));
   if (!abiertas.length) return null;
 
   return (
@@ -28,10 +28,14 @@ export default function InvitacionesSalon() {
       {abiertas.map((s) => {
         const rival = Object.values(s.jugadores).find((j) => j.uid !== user.uid);
         const invitado = s.jugadores["2"].uid === user.uid;
-        const clave = s.status !== "pendiente" ? "entrar" : invitado ? "responder" : "verEspera";
+        const clave =
+          s.status === "suspendida" ? "reanudar"
+            : s.status !== "pendiente" ? "entrar"
+              : invitado ? "responder" : "verEspera";
         return (
           <p key={s.id}>
-            {t(`${s.juego}.titulo`)} · {rival.nick} <Link to={`/sesion/${s.id}`}>{t(`sesion.${clave}`)}</Link>
+            {t(`${s.juego}.titulo`)} · {rival.nick}
+            {s.status === "suspendida" && ` · ${t("sesion.suspendidaEtiqueta")}`} <Link to={`/sesion/${s.id}`}>{t(`sesion.${clave}`)}</Link>
           </p>
         );
       })}

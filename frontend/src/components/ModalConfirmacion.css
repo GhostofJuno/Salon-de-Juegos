@@ -1,0 +1,33 @@
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-caja {
+  width: min(100%, 505px);
+  box-sizing: border-box;
+  padding: 28px;
+  background: #171522;
+  border: 1px solid #ff3fa8;
+  border-radius: 20px;
+  text-align: left;
+  color: #fff;
+}
+
+.modal-caja h2 {
+  margin: 0 0 12px;
+  color: #ff3fa8;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  text-transform: uppercase;
+}
+
+.modal-caja p {
+  margin: 0 0 12px;
+  color: #b5b5c8;
+}
