@@ -1,0 +1,64 @@
+/* Diseño de Figma: solo apariencia */
+body { background: #000; }
+body #root { width: 100%; border: 0; background: #000; color: #bcb9ce;
+  font-family: "Source Sans 3", system-ui, sans-serif; position: relative; }
+
+/* Selector ES | EN */
+.pg-idioma { position: absolute; top: 46px; right: max(20px, calc(50% - 652px)); display: flex; align-items: center; gap: 6px; }
+.pg-idioma button { background: #000; color: #fff; border: 1px solid #fff; border-radius: 100px;
+  padding: 11px 20px; font: 700 17px/1.08 inherit; font-family: inherit; cursor: pointer; }
+.pg-idioma button[aria-pressed="true"] { border-color: #ff3db0; color: #ff3db0; }
+
+.pg { box-sizing: border-box; width: 100%; max-width: 1440px; margin: 0 auto; padding: 46px 68px; text-align: left; }
+.pg h1 { color: #fff; font: 700 70px/1.08 "Source Sans 3", system-ui, sans-serif; letter-spacing: 0;
+  text-transform: uppercase; margin: 0; }
+.pg h2 { color: #fff; font: 700 23px/1.1 "Source Sans 3", system-ui, sans-serif; letter-spacing: 0;
+  text-transform: uppercase; margin: 0 0 10px; }
+
+.pg-marca { display: inline-flex; align-items: center; gap: 9px; background: #fff; color: #000;
+  border-radius: 100px; padding: 10px 16px; font: 700 40px/1.08 "Source Sans 3", system-ui, sans-serif; }
+
+/* Inicio de sesión y registro */
+.pg-acceso { display: flex; gap: 84px; align-items: flex-start; margin-top: 28px; }
+.pg-formulario { flex: 0 1 535px; display: flex; flex-direction: column; gap: 17px; }
+.pg-formulario form { display: flex; flex-direction: column; gap: 17px; }
+.pg-campo { display: flex; flex-direction: column; gap: 6px; color: #fff; font-size: 23px; font-weight: 700; }
+.pg-campo input { background: #171522; border: 1px solid #403b58; border-radius: 12px; padding: 11px 15px;
+  color: #fff; font: 400 18px "Source Sans 3", system-ui, sans-serif; }
+.pg-campo input::placeholder { color: #bcb9ce; }
+.pg-ilustracion { width: 440px; max-width: 100%; height: auto; margin-top: 16px; }
+
+.pg-boton { display: block; box-sizing: border-box; width: 100%; border-radius: 100px; padding: 13px 22px;
+  font: 700 17px/1.08 "Source Sans 3", system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.pg-blanco { background: #fff; color: #000; border: 1px solid #fff; text-transform: uppercase; }
+.pg-borde { background: #000; color: #fff; border: 1px solid #fff; }
+.pg-boton:hover { filter: brightness(0.9); }
+.pg :focus-visible, .pg-idioma :focus-visible { outline: 3px solid #ff3db0; outline-offset: 2px; }
+.pg-error { background: #171522; border: 1px solid #403b58; border-radius: 12px; padding: 20px 22px;
+  color: #ff3db0; font-size: 20px; font-weight: 700; }
+
+/* Página principal */
+.pg-salon h1 { font-size: clamp(48px, 9vw, 128px); text-align: right; width: min-content; margin: 30px 0 30px auto; }
+.pg-tarjetas { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; }
+.pg-tarjeta, .pg-salon > section { background: #171522; border: 1px solid #403b58; border-radius: 12px; padding: 20px 22px; }
+.pg-tarjeta { flex: 1 1 260px; font-size: 18px; }
+.pg-juego { background: #1b0bd1; border-color: #1b0bd1; color: #fff; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 16px; }
+.pg-salon > section { margin-bottom: 20px; font-size: 18px; }
+.pg-salon > section p { margin: 10px 0 0; }
+.pg-salon > section a { display: inline-block; margin-left: 10px; background: #ff3db0; color: #000;
+  border-radius: 100px; padding: 8px 20px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .pg { padding: 24px 20px; }
+  .pg-idioma { top: 24px; right: 20px; }
+  .pg h1 { font-size: 42px; }
+  .pg-salon h1 { font-size: 56px; }
+  .pg-marca { padding: 0; background: none; }
+  .pg-marca img { background: #fff; border-radius: 100px; box-sizing: content-box; width: 40px; height: 29px; padding: 3px 8px; }
+  .pg-marca span { display: none; }
+  .pg-acceso { flex-direction: column; margin-top: 24px; }
+  .pg-formulario { flex: none; width: 100%; }
+  .pg-campo { font-size: 18px; }
+  .pg-ilustracion { display: none; }
+}
