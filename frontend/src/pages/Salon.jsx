@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import api from "../api";
 import { cerrarSesion } from "../authService";
 import InvitacionesSalon from "../components/InvitacionesSalon";
+import Marca from "../components/Marca";
 
 export default function Salon() {
   const { t } = useTranslation();
@@ -14,19 +15,33 @@ export default function Salon() {
   }, []);
 
   return (
-    <main>
-      <h1>{t("salon.welcome")}</h1>
-      {perfil && (
-        <div>
-          <p>{perfil.nick} ({perfil.email})</p>
-          <p>{t("salon.level")}: {perfil.level}</p>
-          <p>{t("salon.points")}: {perfil.points}</p>
+    <main className="pg pg-salon">
+      <Marca />
+      <h1>{t("salon.lema")}</h1>
+
+      <div className="pg-tarjetas">
+        <div className="pg-tarjeta">
+          <h2>{t("salon.welcome")}</h2>
+          {perfil && (
+            <div>
+              <p>{perfil.nick} ({perfil.email})</p>
+              <p>{t("salon.level")}: {perfil.level}</p>
+              <p>{t("salon.points")}: {perfil.points}</p>
+            </div>
+          )}
         </div>
-      )}
-      <p><Link to="/configurar/memoria">{t("memoria.jugar")}</Link></p>
-      <p><Link to="/configurar/cuatro">{t("cuatro.jugar")}</Link></p>
+        <div className="pg-tarjeta pg-juego">
+          <h2>{t("memoria.titulo")}</h2>
+          <Link to="/configurar/memoria" className="pg-boton pg-blanco">{t("memoria.jugar")}</Link>
+        </div>
+        <div className="pg-tarjeta pg-juego">
+          <h2>{t("cuatro.titulo")}</h2>
+          <Link to="/configurar/cuatro" className="pg-boton pg-blanco">{t("cuatro.jugar")}</Link>
+        </div>
+      </div>
+
       <InvitacionesSalon />
-      <button onClick={cerrarSesion}>{t("common.logout")}</button>
+      <button onClick={cerrarSesion} className="pg-boton pg-borde">{t("common.logout")}</button>
     </main>
   );
 }

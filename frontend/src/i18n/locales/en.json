@@ -14,12 +14,17 @@
     "password": "Password",
     "nick": "Nickname",
     "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?"
+    "hasAccount": "Already have an account?",
+    "loginSub": "Good to see you again.",
+    "registerSub": "Create your account to start playing.",
+    "createAccount": "Create an account",
+    "haveAccount": "I already have an account"
   },
   "salon": {
     "welcome": "Welcome",
     "level": "Level",
-    "points": "Points"
+    "points": "Points",
+    "lema": "Connect, play"
   },
   "memoria": {
     "titulo": "Memory",
